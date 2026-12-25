@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### 2026.12.2b2
+#### Diagnostics: the last appliance choices with every start judged
+The diagnostics keep the last ten choices of planned appliance runs: when, the window, the chosen start, the cheapest start, and every start that was judged with its cost. They stay after the run has started or was cancelled, so a choice from the evening before can still be explained the next day.
+
+#### ZEPHYR-mix: no double counting of overlapping forecasts, and a jeroen.nl + DynTarNL variant
+DynTarNL already uses EpexPredictor, so their errors partly overlap and EpexPredictor counted twice in the mix. The mix now weights the sources by how their past errors move together: a source that only repeats another gets (almost) no weight. Next to it ZEPHYR measures a second mix of jeroen.nl and DynTarNL only, shown as its own column in Diagnose → price forecast, to see which is better.
+
+#### Fixed contract: public holidays off-peak, from the Dutch list or a Workday sensor
+With a fixed or variable contract with an off-peak rate, ZEPHYR counted public holidays as workdays. A new setting under Tariffs, *Public holidays*, makes them off-peak all day: the Dutch list (New Year, Easter Monday, King's Day, Ascension Day, Whit Monday, Christmas Day and Boxing Day) or a Workday sensor, which ZEPHYR asks every hour for today and the days the plan looks ahead. Off by default, as before; dynamic contracts are not affected.
+
 ### 2026.12.2b1
 #### Diagnostics: the power of a pack at 20 % and 80 % charge
 Newer Mix firmware reports per pack the power it can give at 20 % and 80 % charge (`soc20RemPowerW`, `soc80RemPowerW`, `soc20PowerFadeRatePct`). The pack health in the diagnostics now lists them with the other health fields, instead of only naming them as new fields.
